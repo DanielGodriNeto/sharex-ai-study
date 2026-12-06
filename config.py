@@ -44,6 +44,8 @@ class AppConfig:
     custom_prompt: str = DEFAULT_CUSTOM_PROMPT
     stealth_mode: bool = False
     opacity: float = 0.88
+    window_x: int | None = None
+    window_y: int | None = None
 
 
 def load_env() -> dict[str, str]:

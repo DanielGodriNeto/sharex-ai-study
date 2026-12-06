@@ -91,8 +91,17 @@ class StudyOverlay:
         self.root.configure(bg=BORDER)
 
         w, h = 540, 420
-        sx = (self.root.winfo_screenwidth() - w) // 2
-        sy = (self.root.winfo_screenheight() - h) // 3
+        screen_w, screen_h = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        if (
+            self.cfg.window_x is not None
+            and self.cfg.window_y is not None
+            and 0 <= self.cfg.window_x <= max(0, screen_w - 80)
+            and 0 <= self.cfg.window_y <= max(0, screen_h - 80)
+        ):
+            sx, sy = self.cfg.window_x, self.cfg.window_y
+        else:
+            sx = (screen_w - w) // 2
+            sy = (screen_h - h) // 3
         self.root.geometry(f"{w}x{h}+{sx}+{sy}")
 
         self.shell = tk.Frame(self.root, bg=BG)
@@ -106,7 +115,7 @@ class StudyOverlay:
         self._build_settings_view()
         self._build_footer()
 
-        self.root.bind("<Escape>", lambda _e: self.root.destroy())
+        self.root.bind("<Escape>", lambda _e: self._close())
         _apply_window_effects(self.root, self.cfg.stealth_mode)
 
         if initial_text is not None:
@@ -115,7 +124,16 @@ class StudyOverlay:
             self._fetch_answer()
 
         if auto_close_ms is not None:
-            self.root.after(auto_close_ms, self.root.destroy)
+            self.root.after(auto_close_ms, self._close)
+
+    def _save_position(self) -> None:
+        self.cfg.window_x = self.root.winfo_x()
+        self.cfg.window_y = self.root.winfo_y()
+        save_config(self.cfg)
+
+    def _close(self) -> None:
+        self._save_position()
+        self.root.destroy()
 
     def _make_icon_btn(self, parent: tk.Widget, text: str, cmd, font_size: int = 9) -> tk.Label:
         btn = tk.Label(
@@ -140,13 +158,15 @@ class StudyOverlay:
 
         top.bind("<ButtonPress-1>", start)
         top.bind("<B1-Motion>", move)
+        top.bind("<ButtonRelease-1>", lambda _e: self._save_position())
 
         pill = tk.Frame(top, bg="#2c2c38", width=36, height=4)
         pill.place(relx=0.5, rely=0.5, anchor="center")
         pill.bind("<ButtonPress-1>", start)
         pill.bind("<B1-Motion>", move)
+        pill.bind("<ButtonRelease-1>", lambda _e: self._save_position())
 
-        self._make_icon_btn(top, "✕", self.root.destroy, 10).pack(side=tk.RIGHT)
+        self._make_icon_btn(top, "✕", self._close, 10).pack(side=tk.RIGHT)
         self.copy_btn = self._make_icon_btn(top, "Copiar", self._copy_answer, 9)
         self.copy_btn.pack(side=tk.RIGHT, padx=(0, 2))
         self.cfg_btn = self._make_icon_btn(top, "⚙", self._toggle_settings, 10)
