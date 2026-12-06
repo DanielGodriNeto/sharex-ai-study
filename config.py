@@ -36,7 +36,7 @@ MODE_PROMPTS: dict[str, str] = {
 @dataclass
 class AppConfig:
     provider: str = "gemini"  # gemini | openrouter | ollama
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     openrouter_model: str = "google/gemini-2.5-flash"
     ollama_model: str = "llava"
     ollama_url: str = "http://localhost:11434"

@@ -25,8 +25,8 @@ if ([string]::IsNullOrWhiteSpace($apiKey)) {
     exit 1
 }
 
-$modelInput = Read-Host "Modelo Gemini (Enter para padrao: gemini-2.5-flash)"
-$model = if ([string]::IsNullOrWhiteSpace($modelInput)) { "gemini-2.5-flash" } else { $modelInput.Trim() }
+$modelInput = Read-Host "Modelo Gemini (Enter para padrao: gemini-3.5-flash-lite)"
+$model = if ([string]::IsNullOrWhiteSpace($modelInput)) { "gemini-3.5-flash-lite" } else { $modelInput.Trim() }
 
 @(
     "GEMINI_API_KEY=$apiKey"

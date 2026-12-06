@@ -71,7 +71,7 @@ pythonw .\study_hotkey.py
 
 Clique no ícone **`⚙`** no canto superior esquerdo do overlay para:
 - **Prompt personalizado**: adicione instruções fixas (ex: *"explique como se eu fosse iniciante"* ou *"responda sempre com fórmula em texto"*).
-- **Modelo**: troque o modelo do provedor ativo na hora (ex: `gemini-2.5-flash`, `google/gemini-2.5-pro`, `llava`).
+- **Modelo**: troque o modelo do provedor ativo na hora (ex: `gemini-3.5-flash-lite`, `google/gemini-2.5-pro`, `llava`).
 - **Modo Stealth**: ativa `SetWindowDisplayAffinity (WDA_EXCLUDEFROMCAPTURE)` no Windows, ocultando o overlay de capturas e gravações de tela.
 
 As preferências ficam salvas em `config.json` (ignorado pelo Git).
