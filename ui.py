@@ -116,6 +116,7 @@ class StudyOverlay:
         self._build_footer()
 
         self.root.bind("<Escape>", lambda _e: self._close())
+        self.root.bind_all("<Button-2>", lambda _e: self._close())
         _apply_window_effects(self.root, self.cfg.stealth_mode)
 
         if initial_text is not None:
