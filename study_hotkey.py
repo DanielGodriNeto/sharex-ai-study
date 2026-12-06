@@ -12,7 +12,7 @@ import tkinter as tk
 import zlib
 from pathlib import Path
 
-from solve import load_config, query_gemini, show_popup
+from ui import show_overlay
 
 MOD_CONTROL = 0x0002
 MOD_SHIFT = 0x0004
@@ -153,7 +153,7 @@ def select_region() -> tuple[int, int, int, int] | None:
 
 
 def handle_capture() -> None:
-    """Executa seleção de área, captura PNG e consulta o Gemini."""
+    """Executa seleção de área, captura PNG e abre o overlay minimalista."""
     region = select_region()
     if not region:
         return
@@ -161,18 +161,7 @@ def handle_capture() -> None:
     x, y, w, h = region
     tmp = Path(tempfile.gettempdir()) / "sharex_ai_study_capture.png"
     capture_region_png(x, y, w, h, tmp)
-
-    api_key, model = load_config()
-    if not api_key:
-        show_popup(
-            "AI Study — Chave pendente",
-            "Chave GEMINI_API_KEY não encontrada.\n\n"
-            "Rode o setup.ps1 no PowerShell para colar sua chave do Gemini.",
-        )
-        return
-
-    answer = query_gemini(tmp, api_key, model)
-    show_popup(f"Resposta ({model})", answer)
+    show_overlay(image_path=tmp)
 
 
 def self_test() -> int:
